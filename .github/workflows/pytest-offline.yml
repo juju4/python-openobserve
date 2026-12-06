@@ -73,13 +73,8 @@ jobs:
       - name: Install recent libgit2
         run: |
           set -x
-          sudo apt-get purge -y libgit2-1.7 libgit2-dev
           sudo apt-get install -y heimdal-dev
-          curl -OL https://github.com/libgit2/libgit2/archive/refs/tags/v1.9.4.tar.gz && \
-            tar xzf v1.9.4.tar.gz && \
-            cd libgit2-1.9.4 && \
-            ./ci/build.sh && \
-            sudo make install
+          sudo apt-get install -y libgit2-1.9
 
       - name: Install dependencies
         run: |
